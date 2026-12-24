@@ -1,8 +1,4 @@
-# CLAUDE.md
-
-This file provides guidance to Claude Code (claude.ai/code) when working with code in this repository.
-
-## What this project is
+# BlackSharkBattery
 
 `BlackSharkBattery` is a small macOS menu bar app (no Dock icon) that shows the battery level and charging state of a Razer BlackShark V2 Pro wireless headset, read over HID from its 2.4 GHz dongle (USB `1532:0555`). It is a solo project, published at https://github.com/matej-basic/blackshark-battery. The app is ad-hoc signed and not notarized, so the install routes (installer, Homebrew cask) strip the quarantine flag. No release has been published yet; the first one is tag `v0.1.0`.
 
@@ -11,13 +7,7 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 - `blackshark_battery.py`: the Python reference implementation (hidapi). The Swift code is a port of it; compare against it with `-v`. Leave it and `requirements.txt` alone.
 - `Sources/BatteryCore/`: the four output frames, the reply parser, the query sequence, the state model, the polling rules and every user-visible string. Foundation only.
 - `Sources/BlackSharkBattery/`: the menu bar app (AppKit, IOKit HID). Declared in `Package.swift` under `#if os(macOS)`. `HIDTransport.swift` is the only file that opens the dongle and sends to it.
-- `Tests/BatteryCoreTests/`: swift-testing tests for BatteryCore. The Command Line Tools have no XCTest.
-- `build.sh`: checks the hardware safety rule, builds, assembles and ad-hoc signs `build/BlackSharkBattery.app`. `./build.sh install` copies it to `/Applications`.
-- `Casks/blackshark-battery.rb`: the Homebrew cask. The repo is its own tap. The release workflow rewrites `version` and `sha256` after each release.
-- `install.sh`: the remote one-line installer that downloads the latest release (`BSB_VERSION`, `INSTALL_DIR`, `--dry-run`). It is not a local-build helper.
-- `compose.yaml`, `Makefile`: Docker services for the Linux tests and the linters (swift-format, shellcheck, actionlint).
-- `.github/workflows/`: `ci.yml` (Linux tests, lint, macOS build with a smoke test that needs no dongle) and `release.yml` (tag `v*` builds the zip and `SHA256SUMS`, publishes the release, bumps the cask on `main`).
-- `SECURITY.md`, `docs/SECURITY-REVIEW.md`: the reporting policy and the latest security review.
+Use Swift Testing for BatteryCore. See Makefile for container targets and .github/workflows/ for CI and release steps.
 
 ## Common commands
 
