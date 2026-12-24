@@ -12,7 +12,7 @@ APP="build/$NAME.app"
 # Hardware safety: only HIDTransport.swift may send output reports, and only one call site.
 echo "Checking that only HIDTransport.swift sends reports..."
 SETS="$(grep -rn 'IOHIDDeviceSetReport' Sources || true)"
-if [ "$(printf '%s\n' "$SETS" | grep -c .)" -ne 1 ] || ! printf '%s' "$SETS" | grep -q '^Sources/BlackSharkBattery/HIDTransport.swift:'; then
+if [ "$(printf '%s\n' "$SETS" | grep -c .)" -ne 1 ] || ! grep -q '^Sources/BlackSharkBattery/HIDTransport.swift:' <<< "$SETS"; then
     echo "IOHIDDeviceSetReport must appear exactly once, in HIDTransport.swift:" >&2
     printf '%s\n' "$SETS" >&2
     exit 1
